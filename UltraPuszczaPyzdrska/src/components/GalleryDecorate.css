@@ -1,0 +1,52 @@
+.gallery_wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  
+  .carousel_container {
+    overflow: hidden;
+    width: 100%;
+  }
+  .carousel_track {
+    display: flex;
+    transition: transform 0.5s ease;
+    width: fit-content;
+  }
+  
+  .carousel_item {
+    flex: 0 0 calc(100% / 3);
+    padding: 10px;
+    box-sizing: border-box;
+    opacity: 0.5;
+    transform: scale(0.9);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+  
+  .carousel_item.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 2;
+  }
+  
+    
+  .carousel_item.prev {
+    opacity: 0.7;
+    transform: scale(0.95);
+    z-index: 1;
+    transform: rotateX(50deg);
+  }
+  
+  /* Możesz dodać dodatkowe efekty np. rotate, blur, przesunięcie itp. */
+  
+  .polaroid img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+  }
+  

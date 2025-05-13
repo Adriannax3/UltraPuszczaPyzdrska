@@ -1,0 +1,76 @@
+import React from 'react';
+import { Row, Col, Typography, Button, theme, Grid, Space } from 'antd';
+import { useInView } from 'react-intersection-observer';
+import 'animate.css';
+import mapJPG from '/ultra-puszcza.jpg';
+import mapPDF from '/Puszcza_Pyzdrska.pdf';
+import PlotarouteMap from '../components/PlotarouteMap';
+import { FilePdfOutlined, PictureOutlined } from '@ant-design/icons';
+
+const { Title } = Typography;
+const { useToken } = theme;
+const { useBreakpoint } = Grid;
+
+const MapInfo = () => {
+  const { token } = useToken();
+  const screens = useBreakpoint();
+  const isMobile = !screens.lg;
+
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.2,
+  });
+
+  return (
+    <section
+      style={{
+        padding: isMobile ? '4rem 1rem' : '6rem 2rem',
+        backgroundColor: '#F6FFF9',
+      }}
+      id="mapa-biegu"
+    >
+      <Row gutter={[32, 32]} align="middle" justify="center">
+        <Col
+          xs={24}
+          md={20}
+          ref={ref}
+          className={inView ? 'animate__animated animate__jackInTheBox' : ''}
+        >
+          <div style={{ width: '100%', maxWidth: '1000px', margin: '0 auto', textAlign: 'center' }}>
+            <Title level={2} style={{ marginBottom: '2rem', color: token.colorTextBase }}>
+              🗺️ Zobacz mapę biegu Ultra Puszcza
+            </Title>
+
+            <div style={{ borderRadius: 12, overflow: 'hidden', boxShadow: '0 8px 24px rgba(0,0,0,0.1)' }}>
+              <PlotarouteMap />
+            </div>
+
+            <Space size="large" style={{ marginTop: '2rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+              <Button
+                icon={<PictureOutlined />}
+                size="large"
+                href={mapJPG}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Otwórz mapę (JPG)
+              </Button>
+
+              <Button
+                icon={<FilePdfOutlined />}
+                size="large"
+                href={mapPDF}
+                download
+                type="primary"
+              >
+                Pobierz mapę (PDF)
+              </Button>
+            </Space>
+          </div>
+        </Col>
+      </Row>
+    </section>
+  );
+};
+
+export default MapInfo;

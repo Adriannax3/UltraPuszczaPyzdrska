@@ -11,7 +11,7 @@ const MainLayout = () => {
   return (
     <Layout>
       <Navbar />
-      <Content style={{ minHeight: '100vh' }}>
+      <Content style={{ minHeight: '100vh', height:'auto' }}>
         <Outlet />
       </Content>
       <FooterSection />

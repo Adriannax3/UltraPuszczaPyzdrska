@@ -39,17 +39,17 @@ const Navbar = () => {
     },
     {
       key: 'running-map',
-      label: <Link to="/running-map">Mapa</Link>,
+      label: <Link to="/#mapa-biegu">Mapa</Link>,
       icon: <SolutionOutlined />,
     },
     {
       key: 'organizator',
-      label: <Link to="/organizator">Organizator</Link>,
+      label: <Link to="/#organizator">Organizator</Link>,
       icon: <SolutionOutlined />,
     },
     {
       key: 'pyzdry-forest',
-      label: <Link to="/puszcza-pyzdrska">Puszcza</Link>,
+      label: <Link to="/#puszcza-pyzdrska">Puszcza</Link>,
       icon: <SolutionOutlined />,
     },
   ];
@@ -92,7 +92,7 @@ const Navbar = () => {
             
             <img src={logo} alt="Logo" style={{ height: 40 }} />
             <Title
-              level={4}
+              level={isWide ? 4 : 5}
               style={{
                 margin: 0,
                 color: token.colorTextBase,
