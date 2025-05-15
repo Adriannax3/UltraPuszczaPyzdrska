@@ -34,7 +34,7 @@ const MapInfo = () => {
           xs={24}
           md={20}
           ref={ref}
-          className={inView ? 'animate__animated animate__jackInTheBox' : ''}
+          className={inView ? 'animate__animated animate__jackInTheBox' : 'display_none'}
         >
           <div style={{ width: '100%', maxWidth: '1000px', margin: '0 auto', textAlign: 'center' }}>
             <Title level={2} style={{ marginBottom: '2rem', color: token.colorTextBase }}>

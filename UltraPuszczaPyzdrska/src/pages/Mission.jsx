@@ -30,7 +30,7 @@ const Mission = () => {
           xs={24}
           md={20}
           ref={ref}
-          className={inView ? 'animate__animated animate__fadeInUp--short' : ''}
+          className={inView ? 'animate__animated animate__fadeInUp--short' : 'display_none'}
         >
           <div style={{ width: '100%', maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
             <Title level={isMobile ? 3: 2} style={{ marginBottom: '2rem', color: token.colorTextBase }}>

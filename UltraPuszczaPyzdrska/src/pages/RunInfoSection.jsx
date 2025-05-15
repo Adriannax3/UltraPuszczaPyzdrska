@@ -32,7 +32,7 @@ const RunInfoSection = () => {
           xs={24}
           md={18}
           ref={ref}
-          className={inView ? 'animate__animated animate__fadeInLeft--short' : ''}
+          className={inView ? 'animate__animated animate__fadeInLeft--short' : 'display_none'}
         >
           <div
             style={{
@@ -113,7 +113,7 @@ const RunInfoSection = () => {
                       borderColor: token.colorPrimary,
                       width: '100%',
                       maxWidth: 350,
-                      fontSize: 20
+                      fontSize: isMobile ? 15 : 20
                     }}
                   >
                     Dołącz do wydarzenia
@@ -133,7 +133,7 @@ const RunInfoSection = () => {
                       borderColor: token.colorPrimary,
                       width: '100%',
                       maxWidth: 350,
-                      fontSize: 20
+                      fontSize: isMobile ? 15 : 20
                     }}
                   >
                     Najczęściej zadawane pytania

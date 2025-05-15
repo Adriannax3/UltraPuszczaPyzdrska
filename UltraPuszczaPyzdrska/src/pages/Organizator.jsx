@@ -41,7 +41,7 @@ const Organizator = () => {
           xs={24}
           md={20}
           ref={ref}
-          className={inView ? 'animate__animated animate__fadeInUp--short' : ''}
+          className={inView ? 'animate__animated animate__fadeInUp--short' : 'display_none'}
         >
           <Row gutter={[32, 32]} align="middle">
             {/* Tekst po lewej */}
