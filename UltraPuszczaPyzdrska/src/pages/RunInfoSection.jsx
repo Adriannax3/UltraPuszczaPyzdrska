@@ -3,7 +3,7 @@ import { Row, Col, Typography, Button, theme, Grid } from 'antd';
 import { useInView } from 'react-intersection-observer';
 import 'animate.css';
 import { FacebookFilled, QuestionCircleFilled } from '@ant-design/icons';
-import calendar from '/calendar.png';
+import calendar from '/calendar.webp';
 import { Link } from 'react-router-dom';
 
 const { Title, Paragraph } = Typography;

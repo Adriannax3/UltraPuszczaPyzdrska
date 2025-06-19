@@ -1,7 +1,7 @@
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import { Row, Col, Typography, theme, Card, Button, Grid } from 'antd';
 import calendar from '/ultra-puszcza-pyzdrska-logo.png';
-import bg from '/bg_welcome.png';
+import bg from '/bg_welcome.webp';
 import 'animate.css';
 import { Link } from 'react-router-dom';
 

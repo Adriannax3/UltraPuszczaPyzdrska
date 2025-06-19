@@ -10,6 +10,10 @@ import {
 import {
   MenuOutlined,
   SolutionOutlined,
+  EnvironmentOutlined,
+  TeamOutlined,
+  RadarChartOutlined,
+  ReadOutlined,
 } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
 import logo from '/ultra-puszcza-pyzdrska-logo.png';
@@ -21,11 +25,11 @@ const { Title } = Typography;
 const Navbar = () => {
   const { token } = useToken();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [isWide, setIsWide] = useState(window.innerWidth >= 1400);
+  const [isWide, setIsWide] = useState(window.innerWidth >= 1200);
 
   useEffect(() => {
     const handleResize = () => {
-      setIsWide(window.innerWidth >= 1400);
+      setIsWide(window.innerWidth >= 1200);
     };
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
@@ -40,17 +44,22 @@ const Navbar = () => {
     {
       key: 'running-map',
       label: <Link to="/#mapa-biegu">Mapa</Link>,
-      icon: <SolutionOutlined />,
+      icon: <EnvironmentOutlined />,
     },
     {
       key: 'organizator',
       label: <Link to="/#organizator">Organizator</Link>,
-      icon: <SolutionOutlined />,
+      icon: <TeamOutlined />,
     },
     {
       key: 'pyzdry-forest',
       label: <Link to="/#puszcza-pyzdrska">Puszcza</Link>,
-      icon: <SolutionOutlined />,
+      icon: <RadarChartOutlined  />,
+    },
+    {
+      key: 'ultra-puszcza-blog',
+      label: <Link to="/blog">Blog</Link>,
+      icon: <ReadOutlined />,
     },
   ];
 
@@ -60,67 +69,52 @@ const Navbar = () => {
         style={{
           backgroundColor: token.colorBgBase,
           borderBottom: `1px solid ${token.colorBorder}`,
-          padding: '0 24px',
+          padding: isWide ? '0 6rem' : '0 2rem',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           height: 64,
-          position: 'relative',
+          maxWidth: '100vw',
         }}
       >
-        {!isWide && (
-          <div style={{ position: 'absolute', right: 24 }}>
-            <Button
-              type="text"
-              icon={<MenuOutlined />}
-              onClick={() => setDrawerOpen(true)}
-              style={{ fontSize: 20 }}
-            />
-          </div>
-        )}
-        <Link to ="/" style={{ display: 'contents'}}>
-          <div
+        <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 12}}>
+          <img src={logo} alt="Logo" style={{ height: 40 }} />
+          <Title
+            level={isWide ? 4 : 5}
             style={{
-              position: 'absolute',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 12,
+              margin: 0,
+              color: token.colorTextBase,
+              fontWeight: 600,
+              letterSpacing: '0.5px',
+              whiteSpace: 'nowrap',
             }}
           >
-            
-            <img src={logo} alt="Logo" style={{ height: 40 }} />
-            <Title
-              level={isWide ? 4 : 5}
-              style={{
-                margin: 0,
-                color: token.colorTextBase,
-                fontWeight: 600,
-                letterSpacing: '0.5px',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              Ultra Puszcza Pyzdrska
-            </Title>
-          </div>
+            Ultra Puszcza Pyzdrska
+          </Title>
         </Link>
 
-        {isWide && (
-          <div style={{ marginLeft: 'auto' }}>
-            <Menu
-              mode="horizontal"
-              items={menuItems}
-              style={{
-                backgroundColor: 'transparent',
-                borderBottom: 'none',
-                fontWeight: 500,
-                minWidth: '530px',
-                width: '100%'
-              }}
-              defaultSelectedKeys={['index']}
-            />
-          </div>
+        {isWide ? (
+          <Menu
+            mode="horizontal"
+            items={menuItems}
+            style={{
+              backgroundColor: 'transparent',
+              borderBottom: 'none',
+              fontWeight: 500,
+              display: 'flex',
+              alignItems: 'flex-end',
+              justifyContent: 'flex-end',
+              minWidth: 600
+            }}
+            defaultSelectedKeys={['index']}
+          />
+        ) : (
+          <Button
+            type="text"
+            icon={<MenuOutlined />}
+            onClick={() => setDrawerOpen(true)}
+            style={{ fontSize: 20 }}
+          />
         )}
       </Header>
 
@@ -134,6 +128,7 @@ const Navbar = () => {
           mode="vertical"
           items={menuItems}
           onClick={() => setDrawerOpen(false)}
+          sx={{border: 'none'}}
         />
       </Drawer>
     </>

@@ -3,14 +3,14 @@ import { Row, Col, theme, Grid } from 'antd';
 import 'react-image-lightbox/style.css';
 import Lightbox from 'react-image-lightbox';
 
-import img1 from '/puszcza_pyzdrska.jpg';
-import img2 from '/puszcza-pyzdrska-2.jpg';
-import img3 from '/puszcza-pyzdrska-3.jpg';
-import img4 from '/puszcza-pyzdrska-4.jpg';
-import img5 from '/puszcza-pyzdrska-8.jpg';
-import img6 from '/puszcza-pyzdrska-7.jpg';
-import img7 from '/puszcza-pyzdrska-6.jpg';
-import img8 from '/puszcza-pyzdrska-5.jpg';
+import img1 from '/puszcza_pyzdrska.webp';
+import img2 from '/puszcza-pyzdrska-2.webp';
+import img3 from '/puszcza-pyzdrska-3.webp';
+import img4 from '/puszcza-pyzdrska-4.webp';
+import img5 from '/puszcza-pyzdrska-8.webp';
+import img6 from '/puszcza-pyzdrska-7.webp';
+import img7 from '/puszcza-pyzdrska-6.webp';
+import img8 from '/puszcza-pyzdrska-5.webp';
 
 const { useToken } = theme;
 const { useBreakpoint } = Grid;
@@ -64,6 +64,7 @@ const MiniGallery = () => {
           >
             <img
               src={src}
+              loading="lazy"
               alt={`Puszcza Pyzdrska ${index + 1}`}
               style={{
                 width: '100%',
