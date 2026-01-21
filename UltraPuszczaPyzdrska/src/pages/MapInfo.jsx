@@ -2,8 +2,8 @@ import React from 'react';
 import { Row, Col, Typography, Button, theme, Grid, Space } from 'antd';
 import { useInView } from 'react-intersection-observer';
 import 'animate.css';
-import mapJPG from '/ultra-puszcza.jpg';
-import mapPDF from '/Puszcza_Pyzdrska.pdf';
+import mapJPG from '/ultra-puszcza_127.jpg';
+import mapPDF from '/Puszcza_Pyzdrska_127km.pdf';
 import PlotarouteMap from '../components/PlotarouteMap';
 import { FilePdfOutlined, PictureOutlined } from '@ant-design/icons';
 

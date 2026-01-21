@@ -36,6 +36,11 @@ const Blog = () => {
       });
 
       const loadedPosts = await Promise.all(postPromises);
+
+      loadedPosts.sort((a, b) => 
+        new Date(b.date) - new Date(a.date)
+      );
+
       setArticles(loadedPosts);
     };
 

@@ -2,11 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import fm from 'front-matter';
 import ReactMarkdown from 'react-markdown';
-import { Typography, Divider, Image, Button, theme } from 'antd';
-import { useNavigate } from 'react-router-dom';
-import BackButton from './BackButton';
+import { Typography, Divider, Image, theme } from 'antd';
 import { Helmet } from 'react-helmet-async';
-
+import BackButton from './BackButton';
 
 const { Title, Text, Paragraph } = Typography;
 
@@ -21,7 +19,7 @@ const BlogPost = () => {
   const [meta, setMeta] = useState({});
   const [notFound, setNotFound] = useState(false);
   const { token } = theme.useToken();
-  const navigate = useNavigate();
+
 
   useEffect(() => {
     const loadPost = async () => {
@@ -29,7 +27,6 @@ const BlogPost = () => {
       const resolver = postFiles[path];
 
       if (!resolver) {
-        console.error(`Nie znaleziono posta: ${slug}`);
         setNotFound(true);
         return;
       }
@@ -37,9 +34,8 @@ const BlogPost = () => {
       const url = await resolver();
       const response = await fetch(url);
       const text = await response.text();
-
       const { attributes, body } = fm(text);
-      console.log(attributes.img);
+
       setMeta(attributes);
       setContent(body);
     };
@@ -48,23 +44,24 @@ const BlogPost = () => {
   }, [slug]);
 
   if (notFound) {
-    return <div style={{ padding: '4rem', textAlign: 'center' }}><Title level={2}>404 - Nie znaleziono posta</Title></div>;
+    return (
+      <div style={{ padding: '4rem', textAlign: 'center' }}>
+        <Title level={2}>404 - Nie znaleziono posta</Title>
+      </div>
+    );
   }
 
   return (
     <div style={{ maxWidth: '800px', margin: '0 auto', padding: '3rem 1.5rem' }}>
-        <Helmet>
+      <Helmet>
         <title>{meta.title ? `${meta.title} | Ultra Puszcza Pyzdrska` : 'Blog | Ultra Puszcza Pyzdrska'}</title>
-          <meta
-            name="description"
-            content={meta.description || 'Biegaj z nami w sercu Wielkopolski! Dowiedz się więcej na blogu Ultra Puszczy Pyzdrskiej.'}
-          />
-          <meta property="og:title" content={meta.title} />
-          <meta property="og:description" content={meta.description || meta.title} />
-          {meta.img && (
-            <meta property="og:image" content={meta.img} />
-          )}
+        <meta
+          name="description"
+          content={meta.description || 'Biegaj z nami w sercu Wielkopolski! Dowiedz się więcej na blogu Ultra Puszczy Pyzdrskiej.'}
+        />
+        {meta.img && <meta property="og:image" content={meta.img} />}
       </Helmet>
+
       <BackButton />
       <Title level={2}>{meta.title}</Title>
       <Text type="secondary">{meta.date}</Text>
@@ -77,6 +74,7 @@ const BlogPost = () => {
           loading="lazy"
           style={{ borderRadius: 8, margin: '2rem 0' }}
           width="100%"
+          preview={{ mask: <div>🔍</div> }}
         />
       )}
 
@@ -84,46 +82,44 @@ const BlogPost = () => {
         <ReactMarkdown
           components={{
             h1: ({ children }) => <Title level={1}>{children}</Title>,
-            h2: ({ children }) => <Title level={2}>{children}</Title>,
-            h3: ({ children }) => <Title level={3}>{children}</Title>,
-            h4: ({ children }) => <Title level={4}>{children}</Title>,
+            h2: ({ children }) => {
+              const text = children[0]?.toString();
+              return <Title level={2}>{children}</Title>;
+            },
             p: ({ children }) => (
-              <Paragraph style={{ marginBottom: '1.5rem', lineHeight: 1.75 }}>
-                {children}
-              </Paragraph>
+              <Paragraph style={{ marginBottom: '1.5rem', lineHeight: 1.75 }}>{children}</Paragraph>
             ),
-            img: ({ node, ...props }) => (
-              <Image
-                {...props}
-                loading="lazy"
-                style={{
-                  margin: '2rem 0',
-                  borderRadius: '8px',
-                  boxShadow: '0 4px 10px rgba(0,0,0,0.1)',
-                }}
-                alt={props.alt || ''}
-              />
-            ),
+            img: ({ node, ...props }) => {
+              return (
+                <Image
+                  {...props}
+                  loading="lazy"
+                  style={{
+                    margin: '2rem 0',
+                    borderRadius: '8px',
+                    boxShadow: '0 4px 10px rgba(0,0,0,0.1)',
+                  }}
+                  alt={props.alt || ''}
+                  preview={{ mask: <div>🔍</div> }}
+                />
+              );
+            },
             ul: ({ children }) => (
-              <ul style={{ paddingLeft: '1.5rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>
-                {children}
-              </ul>
+              <ul style={{ paddingLeft: '1.5rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>{children}</ul>
             ),
             ol: ({ children }) => (
-              <ol style={{ paddingLeft: '1.5rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>
-                {children}
-              </ol>
+              <ol style={{ paddingLeft: '1.5rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>{children}</ol>
             ),
             li: ({ children }) => <li style={{ marginBottom: '0.5rem' }}>{children}</li>,
-             hr: () => (
+            hr: () => (
               <hr
                 style={{
                   border: 'none',
-                  borderTop: '1px solid #d9d9d9', // kolor linii
-                  margin: '2rem 0',               // odstęp
+                  borderTop: '1px solid #d9d9d9',
+                  margin: '2rem 0',
                 }}
               />
-            )
+            ),
           }}
         >
           {content}

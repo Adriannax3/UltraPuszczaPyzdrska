@@ -3,7 +3,6 @@ import { Row, Col, Typography, theme, Grid, Collapse } from 'antd';
 const { Title } = Typography;
 const { useToken } = theme;
 const { useBreakpoint } = Grid;
-const { Panel } = Collapse;
 
 const faqData = [
   {
@@ -28,10 +27,40 @@ const faqData = [
   },
 ];
 
+
+
 const FAQ = () => {
   const screens = useBreakpoint();
   const { token } = useToken();
   const isMobile = !screens.lg;
+
+  const collapseItems = faqData.map((item, index) => ({
+  key: index.toString(),
+  label: (
+    <span
+      style={{
+        fontWeight: 600,
+        fontSize: 16,
+        display: 'block',
+      }}
+    >
+      {item.question}
+    </span>
+  ),
+  children: (
+    <p
+      style={{
+        fontSize: 15,
+        lineHeight: 1.7,
+        color: token.colorTextSecondary,
+        margin: 0,
+        textAlign: 'left',
+      }}
+    >
+      {item.answer}
+    </p>
+  ),
+}));
 
   return (
     <section
@@ -50,43 +79,14 @@ const FAQ = () => {
             Najczęściej zadawane pytania
           </Title>
 
-          <Collapse
-            accordion
-            style={{
-              background: token.colorBgContainer,
-              borderRadius: 8,
-            }}
-          >
-            {faqData.map((item, index) => (
-              <Panel
-                header={
-                  <span
-                    style={{
-                      fontWeight: '600',
-                      fontSize: '16px',
-                      textAlign: 'left',
-                      display: 'block',
-                    }}
-                  >
-                    {item.question}
-                  </span>
-                }
-                key={index}
-              >
-                <p
-                  style={{
-                    fontSize: '15px',
-                    lineHeight: 1.7,
-                    color: token.colorTextSecondary,
-                    margin: 0,
-                    textAlign: 'left',
-                  }}
-                >
-                  {item.answer}
-                </p>
-              </Panel>
-            ))}
-          </Collapse>
+            <Collapse
+              accordion
+              items={collapseItems}
+              style={{
+                background: token.colorBgContainer,
+                borderRadius: 8,
+              }}
+            />
         </Col>
       </Row>
     </section>
