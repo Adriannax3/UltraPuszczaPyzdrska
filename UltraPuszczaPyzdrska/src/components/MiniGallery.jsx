@@ -1,8 +1,5 @@
-import React, { useState, lazy, Suspense } from 'react';
-import { Row, Col, theme, Grid } from 'antd';
-import 'react-image-lightbox/style.css';
-// Lightbox ładowany dopiero po kliknięciu w zdjęcie
-const Lightbox = lazy(() => import('react-image-lightbox'));
+import React, { useState } from 'react';
+import { Image } from 'antd';
 
 import img1 from '/puszcza_pyzdrska.webp';
 import img2 from '/puszcza-pyzdrska-2.webp';
@@ -13,87 +10,39 @@ import img6 from '/puszcza-pyzdrska-7.webp';
 import img7 from '/puszcza-pyzdrska-6.webp';
 import img8 from '/puszcza-pyzdrska-5.webp';
 
-const { useToken } = theme;
-const { useBreakpoint } = Grid;
-
 const images = [img1, img2, img3, img4, img5, img6, img7, img8];
 
+/** Pas zdjęć z Puszczy – po kliknięciu podgląd (antd) ze strzałkami, zoomem i licznikiem. */
 const MiniGallery = () => {
-  const { token } = useToken();
-  const screens = useBreakpoint();
-  const isMobile = !screens.lg;
-
-  const [isOpen, setIsOpen] = useState(false);
-  const [photoIndex, setPhotoIndex] = useState(0);
+  const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState(0);
 
   return (
-    <section
-      style={{
-        backgroundColor: token.colorPrimary,
-        padding: 0,
-        overflow: 'hidden',
-      }}
-    >
-      <Row
-        gutter={0}
-        justify="center"
-        align="middle"
-        style={{
-          width: '100%',
-          margin: 0,
-          padding: 0,
-          flexWrap: 'wrap',
-          height: isMobile ? 'auto' : '600px',
-        }}
-      >
-        {images.map((src, index) => (
-          <Col
-            key={index}
-            xs={12}
-            sm={8}
-            md={6}
-            style={{
-              padding: 0,
-              margin: 0,
-              height: isMobile ? '50vw' : '300px',
-              cursor: 'pointer',
-            }}
-            onClick={() => {
-              setPhotoIndex(index);
-              setIsOpen(true);
-            }}
-          >
-            <img
-              src={src}
-              loading="lazy"
-              alt={`Puszcza Pyzdrska ${index + 1}`}
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                display: 'block',
-              }}
-            />
-          </Col>
-        ))}
-      </Row>
+    <section className="photo-strip" aria-label="Zdjęcia z Puszczy Pyzdrskiej">
+      {images.map((src, index) => (
+        <button
+          key={src}
+          type="button"
+          className="photo-strip__item zoom"
+          onClick={() => {
+            setCurrent(index);
+            setOpen(true);
+          }}
+          aria-label={`Powiększ zdjęcie ${index + 1} z ${images.length}`}
+        >
+          <img src={src} loading="lazy" alt={`Puszcza Pyzdrska ${index + 1}`} />
+        </button>
+      ))}
 
-      {isOpen && (
-        <Suspense fallback={null}>
-        <Lightbox
-          mainSrc={images[photoIndex]}
-          nextSrc={images[(photoIndex + 1) % images.length]}
-          prevSrc={images[(photoIndex + images.length - 1) % images.length]}
-          onCloseRequest={() => setIsOpen(false)}
-          onMovePrevRequest={() =>
-            setPhotoIndex((photoIndex + images.length - 1) % images.length)
-          }
-          onMoveNextRequest={() =>
-            setPhotoIndex((photoIndex + 1) % images.length)
-          }
-        />
-        </Suspense>
-      )}
+      <Image.PreviewGroup
+        items={images}
+        preview={{
+          visible: open,
+          current,
+          onChange: (next) => setCurrent(next),
+          onVisibleChange: (visible) => setOpen(visible),
+        }}
+      />
     </section>
   );
 };

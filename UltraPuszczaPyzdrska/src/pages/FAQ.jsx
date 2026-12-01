@@ -73,19 +73,19 @@ const FAQ = () => {
         <Col
           xs={24}
           md={16}
-          style={{ backgroundColor: token.colorBgBase, borderRadius: 12, padding: 20  }}
+          style={{ backgroundColor: 'var(--paper)', borderRadius: 24, padding: isMobile ? 24 : 48, boxShadow: '0 30px 60px -30px rgba(16, 34, 26, 0.35)' }}
         >
-          <Title level={2} style={{ textAlign: 'center', marginBottom: '2rem'}}>
+          <span className="eyebrow">FAQ</span>
+          <Title level={2} style={{ fontSize: 'clamp(40px, 5vw, 64px)', marginBottom: '2rem' }}>
             Najczęściej zadawane pytania
           </Title>
 
             <Collapse
               accordion
+              ghost
+              expandIconPosition="end"
               items={collapseItems}
-              style={{
-                background: token.colorBgContainer,
-                borderRadius: 8,
-              }}
+              className="faq-collapse"
             />
         </Col>
       </Row>

@@ -9,10 +9,12 @@ function App() {
       <ConfigProvider
         theme={{
           token: {
-            colorPrimary: '#a6cd78',
-            colorBgBase: '#F0F9F4',
-            colorTextBase: '#2F3E3F',
-            colorAccent: '#3a5a40'
+            colorPrimary: '#5e8f3a',
+            colorBgBase: '#f5f2ea',
+            colorTextBase: '#1b2622',
+            colorLink: '#2f6b2a',
+            fontFamily: '"Montserrat", system-ui, sans-serif',
+            borderRadius: 10,
           },
           algorithm: theme.defaultAlgorithm,
         }}

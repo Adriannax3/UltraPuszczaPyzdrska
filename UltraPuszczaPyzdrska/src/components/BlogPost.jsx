@@ -1,59 +1,91 @@
 import React, { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import fm from 'front-matter';
 import ReactMarkdown from 'react-markdown';
-import { LuZoomIn } from 'react-icons/lu';
-import { Typography, Divider, Image, theme } from 'antd';
+import { LuZoomIn, LuFacebook, LuArrowLeft } from 'react-icons/lu';
+import { Image } from 'antd';
 import { Helmet } from 'react-helmet-async';
 import BackButton from './BackButton';
 
-const { Title, Text, Paragraph } = Typography;
+const FB_EVENT = 'https://www.facebook.com/events/1064893433045718';
 
 const postFiles = import.meta.glob('/src/posts/*.md', {
   query: '?url',
   import: 'default',
 });
 
+const formatDate = (value) => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? value
+    : new Intl.DateTimeFormat('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+};
+
+const zoomMask = { mask: <LuZoomIn style={{ fontSize: 28 }} aria-label="Powiększ" /> };
+
+// Akapit złożony wyłącznie z obrazków (np. galeria w markdownie) renderujemy jako siatkę.
+const isImageOnly = (node) =>
+  node?.children?.length > 0 &&
+  node.children.every(
+    (c) => (c.type === 'element' && c.tagName === 'img') || (c.type === 'text' && !c.value.trim()),
+  );
+
+const markdownComponents = {
+  p: ({ node, children }) => {
+    if (isImageOnly(node)) {
+      const count = node.children.filter((c) => c.type === 'element').length;
+      return <div className={count > 1 ? 'post-gallery' : 'post-figure'}>{children}</div>;
+    }
+    return <p>{children}</p>;
+  },
+  img: ({ src, alt }) => <Image src={src} alt={alt || ''} loading="lazy" preview={zoomMask} />,
+  a: ({ node, href, children, ...props }) => {
+    const external = /^https?:\/\//.test(href || '');
+    return (
+      <a href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...props}>
+        {children}
+      </a>
+    );
+  },
+};
+
 const BlogPost = () => {
   const { slug } = useParams();
   const [content, setContent] = useState('');
   const [meta, setMeta] = useState({});
   const [notFound, setNotFound] = useState(false);
-  const { token } = theme.useToken();
-
 
   useEffect(() => {
     const loadPost = async () => {
-      const path = `/src/posts/${slug}.md`;
-      const resolver = postFiles[path];
-
+      const resolver = postFiles[`/src/posts/${slug}.md`];
       if (!resolver) {
         setNotFound(true);
         return;
       }
-
       const url = await resolver();
-      const response = await fetch(url);
-      const text = await response.text();
+      const text = await (await fetch(url)).text();
       const { attributes, body } = fm(text);
-
       setMeta(attributes);
       setContent(body);
     };
-
     loadPost();
   }, [slug]);
 
   if (notFound) {
     return (
-      <div style={{ padding: '4rem', textAlign: 'center' }}>
-        <Title level={2}>404 - Nie znaleziono posta</Title>
-      </div>
+      <section className="section container" style={{ textAlign: 'center' }}>
+        <h1 className="display blog-post__title">Nie znaleziono wpisu</h1>
+        <Link to="/blog" className="back-link back-link--dark">
+          <LuArrowLeft aria-hidden="true" /> Wszystkie wpisy
+        </Link>
+      </section>
     );
   }
 
+  const cover = meta.img ? (meta.img.startsWith('/') ? meta.img : `/${meta.img}`) : null;
+
   return (
-    <div style={{ maxWidth: '800px', margin: '0 auto', padding: '3rem 1.5rem' }}>
+    <article className="post">
       <Helmet>
         <title>{meta.title ? `${meta.title} | Ultra Puszcza Pyzdrska` : 'Blog | Ultra Puszcza Pyzdrska'}</title>
         <meta
@@ -63,82 +95,39 @@ const BlogPost = () => {
         {meta.img && <meta property="og:image" content={meta.img} />}
       </Helmet>
 
-      <BackButton />
-      <Title level={2}>{meta.title}</Title>
-      <Text type="secondary">{meta.date}</Text>
-      <Divider />
+      <header className={`post-header on-dark${cover ? ' post-header--with-cover' : ''}`}>
+        <div className="post-narrow">
+          <BackButton />
+          {meta.date && <span className="eyebrow post-header__date">{formatDate(meta.date)}</span>}
+          <h1 className="display post-header__title">{meta.title}</h1>
+          {meta.description && <p className="lead post-header__lead">{meta.description}</p>}
+        </div>
+      </header>
 
-      {meta.img && (
-        <Image
-          src={meta.img?.startsWith('/') ? meta.img : `/${meta.img}`}
-          alt={meta.title}
-          loading="lazy"
-          style={{ borderRadius: 8, margin: '2rem 0' }}
-          width="100%"
-          preview={{ mask: <LuZoomIn style={{ fontSize: 28 }} aria-label="Powiększ" /> }}
-        />
-      )}
+      {/* Wszystkie zdjęcia wpisu w jednym podglądzie – strzałki przełączają między nimi */}
+      <Image.PreviewGroup>
+        {cover && (
+          <div className="post-cover">
+            <Image src={cover} alt={meta.title} preview={zoomMask} />
+          </div>
+        )}
 
-      <Typography>
-        <ReactMarkdown
-          components={{
-            h1: ({ children }) => <Title level={1}>{children}</Title>,
-            h2: ({ children }) => {
-              const text = children[0]?.toString();
-              return <Title level={2}>{children}</Title>;
-            },
-            p: ({ children }) => (
-              <Paragraph style={{ marginBottom: '1.5rem', lineHeight: 1.75 }}>{children}</Paragraph>
-            ),
-            img: ({ node, ...props }) => {
-              return (
-                <Image
-                  {...props}
-                  loading="lazy"
-                  style={{
-                    margin: '2rem 0',
-                    borderRadius: '8px',
-                    boxShadow: '0 4px 10px rgba(0,0,0,0.1)',
-                  }}
-                  alt={props.alt || ''}
-                  preview={{ mask: <LuZoomIn style={{ fontSize: 28 }} aria-label="Powiększ" /> }}
-                />
-              );
-            },
-            a: ({ node, href, children, ...props }) => {
-              const external = /^https?:\/\//.test(href || '');
-              return (
-                <a
-                  href={href}
-                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  {...props}
-                >
-                  {children}
-                </a>
-              );
-            },
-            ul: ({ children }) => (
-              <ul style={{ paddingLeft: '1.5rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>{children}</ul>
-            ),
-            ol: ({ children }) => (
-              <ol style={{ paddingLeft: '1.5rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>{children}</ol>
-            ),
-            li: ({ children }) => <li style={{ marginBottom: '0.5rem' }}>{children}</li>,
-            hr: () => (
-              <hr
-                style={{
-                  border: 'none',
-                  borderTop: '1px solid #d9d9d9',
-                  margin: '2rem 0',
-                }}
-              />
-            ),
-          }}
-        >
-          {content}
-        </ReactMarkdown>
-      </Typography>
-    </div>
+        <div className="post-body post-narrow">
+          <ReactMarkdown components={markdownComponents}>{content}</ReactMarkdown>
+        </div>
+      </Image.PreviewGroup>
+
+      <aside className="post-narrow post-cta on-dark">
+        <span className="eyebrow">III edycja · 31 lipca 2027</span>
+        <p className="display post-cta__title">Do zobaczenia na trasie!</p>
+        <p className="post-cta__text">
+          Start w Pyzdrach, meta w Stawiszynie. Biegniesz ile chcesz – bez opłat i zapisów.
+        </p>
+        <a className="btn btn-primary" href={FB_EVENT} target="_blank" rel="noopener noreferrer">
+          <LuFacebook aria-hidden="true" /> Dołącz do wydarzenia
+        </a>
+      </aside>
+    </article>
   );
 };
 

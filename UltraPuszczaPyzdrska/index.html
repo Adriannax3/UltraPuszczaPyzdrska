@@ -15,51 +15,59 @@
         <title>Ultra Puszcza Pyzdrska</title>
 
         <!-- Obrazy pierwszego ekranu – pobierane od razu, równolegle z JS -->
-        <link rel="preload" href="/bg_welcome.webp" as="image" fetchpriority="high" />
+        <link rel="preload" href="/hero-mobile.webp" as="image" fetchpriority="high" media="(max-width: 767px)" />
+        <link rel="preload" href="/hero-desktop.webp" as="image" fetchpriority="high" media="(min-width: 768px)" />
 
         <!-- Font ładowany bez blokowania renderowania (tylko używane grubości, bez kursywy) -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
             rel="stylesheet"
-            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap"
             media="print"
             onload="this.media='all'"
         />
         <noscript>
             <link
                 rel="stylesheet"
-                href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+                href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap"
             />
         </noscript>
 
         <!--
-            Statyczny pierwszy ekran (#app-shell): nagłówek + tło sekcji powitalnej, widoczne od razu,
+            Statyczny pierwszy ekran (#app-shell): nagłówek + zdjęcie sekcji powitalnej (hero), widoczne od razu,
             zanim załaduje się React. To osobna warstwa nad aplikacją, usuwana po pierwszym renderze
             (src/bootstrap.jsx). Karta powitalna celowo pojawia się dopiero z Reacta – z animacją.
             Na podstronach innych niż "/" warstwa jest usuwana od razu.
         -->
         <style>
-            #app-shell { position: fixed; inset: 0; z-index: 2000; overflow: hidden; background: #f0f9f4; }
-            body { margin: 0; background: #f0f9f4; font-family: "Montserrat", sans-serif; color: #2f3e3f; }
+            body { margin: 0; background: #f5f2ea; font-family: "Montserrat", sans-serif; color: #1b2622; }
+            #app-shell { position: fixed; inset: 0; z-index: 2000; overflow: hidden; background: #10221a; }
             #app-shell .shell-header {
-                height: 64px; display: flex; align-items: center; gap: 12px;
-                padding: 0 2rem; background: #f0f9f4; border-bottom: 1px solid #d9d9d9; box-sizing: border-box;
+                height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 1.25rem;
+                background: #f5f2ea; border-bottom: 1px solid rgba(27, 38, 34, .08); box-sizing: border-box;
             }
             #app-shell .shell-header img { height: 40px; width: auto; }
-            #app-shell .shell-header > span { font-weight: 600; font-size: 16px; letter-spacing: .5px; white-space: nowrap; }
+            #app-shell .shell-header > span {
+                font-family: "Bebas Neue", "Arial Narrow", sans-serif; font-size: 26px; letter-spacing: .04em; white-space: nowrap;
+            }
             #app-shell .shell-hero {
-                min-height: 100vh; display: flex; align-items: center; justify-content: center;
-                padding: 4rem 1rem; box-sizing: border-box;
-                background: url(/bg_welcome.webp) center / cover;
+                position: relative; height: calc(100vh - 64px);
+                background: #10221a url(/hero-mobile.webp) center / cover no-repeat;
             }
-            #app-shell .shell-menu { display: none; margin-left: auto; gap: 40px; font-size: 14px; }
-            @media (min-width: 768px) { #app-shell .shell-hero { padding: 6rem 2rem; } }
-            @media (min-width: 1200px) {
-                #app-shell .shell-header { padding: 0 6rem; }
-                #app-shell .shell-header > span { font-size: 20px; }
-                #app-shell .shell-menu { display: flex; }
+            #app-shell .shell-hero::before {
+                content: ""; position: absolute; inset: 0;
+                background:
+                    linear-gradient(180deg, rgba(16, 34, 26, .35) 0%, rgba(16, 34, 26, .15) 35%, rgba(16, 34, 26, .85) 100%),
+                    linear-gradient(90deg, rgba(16, 34, 26, .55) 0%, rgba(16, 34, 26, 0) 65%);
             }
+            @media (max-width: 767px) {
+                #app-shell .shell-hero::before {
+                    background: linear-gradient(180deg, rgba(16, 34, 26, .55) 0%, rgba(16, 34, 26, .5) 45%, rgba(16, 34, 26, .92) 100%);
+                }
+            }
+            @media (min-width: 768px) { #app-shell .shell-hero { background-image: url(/hero-desktop.webp); } }
+            @media (min-width: 1200px) { #app-shell .shell-header { padding: 0 6rem; } }
         </style>
     </head>
     <body>
@@ -67,9 +75,6 @@
             <header class="shell-header">
                 <img src="/ultra-puszcza-pyzdrska-logo.webp" alt="" width="57" height="40" />
                 <span>Ultra Puszcza Pyzdrska</span>
-                <nav class="shell-menu" aria-hidden="true">
-                    <span>Strona główna</span><span>Mapa</span><span>Organizator</span><span>Puszcza</span><span>Blog</span>
-                </nav>
             </header>
             <div class="shell-hero"></div>
         </div>

@@ -5,8 +5,6 @@ import 'animate.css';
 import organizerPhoto from '/photo2.jpg';
 import { FacebookOutlined, InstagramOutlined } from '@ant-design/icons';
 import { SiStrava } from 'react-icons/si';
-import { LuUser } from 'react-icons/lu';
-import IconBadge from '../components/IconBadge';
 
 const { Title, Paragraph } = Typography;
 const { useToken } = theme;
@@ -50,15 +48,16 @@ const Organizator = () => {
             <Col xs={24} md={24}>
               <Card
                 title={
-                  <Title level={2} style={{ marginBottom: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <IconBadge icon={LuUser} size={44} />
+                  <Title level={2} style={{ margin: 0, fontSize: 'clamp(40px, 5vw, 64px)', padding: '1.5rem 0 0.5rem' }}>
+                    <span className="eyebrow" style={{ display: 'flex' }}>Kto za tym stoi</span>
                     Organizator
                   </Title>
                 }
                 style={{
-                  borderRadius: '16px',
-                  background: '#ffffff',
-                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.1)',
+                  borderRadius: '24px',
+                  background: 'var(--paper)',
+                  border: 'none',
+                  boxShadow: '0 30px 60px -30px rgba(16, 34, 26, 0.35)',
                   padding: isMobile ? '1rem' : '4rem 2rem',
                 }}
               >

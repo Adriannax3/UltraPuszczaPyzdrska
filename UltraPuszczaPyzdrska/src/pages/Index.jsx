@@ -1,21 +1,18 @@
 import React, { useEffect } from 'react';
-import { Card, Typography, Row, Col, theme } from 'antd';
-import bg from '/topography.svg';
 import RunInfoSection from './RunInfoSection';
 import WelcomeSection from './WelcomeSection';
 import MapInfo from './MapInfo';
 import Mission from './Mission';
 import MiniGallery from '../components/MiniGallery';
+import StatsBand from '../components/StatsBand';
+import Editions from '../components/Editions';
 import Organizator from './Organizator';
 import FAQ from './FAQ';
 import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 
-const { Title, Paragraph } = Typography;
-const { useToken } = theme;
 
 function Index() {
-  const { token } = useToken();
   const location = useLocation();
 
   useEffect(() => {
@@ -45,27 +42,15 @@ function Index() {
       </Helmet>
 
         <WelcomeSection />
-        <section
-          style={{
-            backgroundColor: token.colorPrimary,
-            backgroundImage: `url(${bg})`,
-            minHeight: '100vh',
-          }}
-        >
+        <StatsBand />
         <RunInfoSection />
-      </section>
+        <Editions />
         <MapInfo />
         <Mission />
         <MiniGallery />
-         <section
-          style={{
-            backgroundColor: token.colorPrimary,
-            backgroundImage: `url(${bg})`,
-            minHeight: '100vh',
-          }}
-        >
-        <Organizator />
-        <FAQ />
+        <section className="topo-section">
+          <Organizator />
+          <FAQ />
         </section>
     </>
   );

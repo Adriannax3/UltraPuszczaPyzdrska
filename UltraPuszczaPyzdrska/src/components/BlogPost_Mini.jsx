@@ -11,8 +11,9 @@ const BlogPostMini = ({ title, date, img }) => {
         maxWidth: 300,
         height: 350,
         width: '100%',
-        borderRadius: 12,
+        borderRadius: 20,
         overflow: 'hidden',
+        background: 'var(--paper)',
         padding: 0
       }}
       cover={
@@ -30,7 +31,7 @@ const BlogPostMini = ({ title, date, img }) => {
         )
       }
     >
-      <Title level={4} style={{ marginBottom: 4 }}>{title}</Title>
+      <Title level={3} style={{ marginBottom: 6, fontSize: 30 }}>{title}</Title>
       <Text type="secondary">{date}</Text>
     </Card>
   );
