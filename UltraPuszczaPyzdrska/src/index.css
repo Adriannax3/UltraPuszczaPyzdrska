@@ -320,7 +320,7 @@ h1.ant-typography, h2.ant-typography, h3.ant-typography,
   gap: 2rem 1.5rem;
 }
 @media (min-width: 900px) {
-  .stats-band__list { grid-template-columns: repeat(4, 1fr); }
+  .stats-band__list { grid-template-columns: repeat(var(--stats-count, 4), 1fr); }
   .stats-band__list li + li { border-left: 1px solid rgba(245, 242, 234, 0.15); padding-left: 1.5rem; }
 }
 .stats-band__list li { display: flex; flex-direction: column; gap: 6px; }
