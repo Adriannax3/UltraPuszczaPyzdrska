@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from 'react';
 import { Row, Col, Typography, theme, Card, Button, Grid } from 'antd';
-import calendar from '/ultra-puszcza-pyzdrska-logo.png';
+import calendar from '/ultra-puszcza-pyzdrska-logo.webp';
 import bg from '/bg_welcome.webp';
 import 'animate.css';
 import { Link } from 'react-router-dom';
@@ -114,9 +114,13 @@ const WelcomeSection = () => {
             <img
               src={calendar}
               alt="Ultra Puszcza logo"
+              width={345}
+              height={241}
+              fetchPriority="high"
               style={{
                 maxWidth: isMobile ? '220px' : '400px',
                 width: '100%',
+                height: 'auto',
                 objectFit: 'contain',
                 borderRadius: '10px',
               }}

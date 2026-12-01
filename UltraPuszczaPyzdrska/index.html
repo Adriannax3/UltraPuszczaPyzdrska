@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
     <head>
         <meta charset="UTF-8" />
         <link
             rel="icon"
-            type="image/svg+xml"
+            type="image/png"
             href="/ultra-puszcza-pyzdrska-logo.png"
         />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,15 +13,69 @@
             content="III edycja Ultra Puszcza Pyzdrska – 31 lipca 2027! Bieg przez środek Puszczy Pyzdrskiej: start w Pyzdrach, przez gminę Ceków-Kolonia, meta w Stawiszynie. Biegnij ile chcesz i dołącz w dowolnym miejscu."
         />
         <title>Ultra Puszcza Pyzdrska</title>
+
+        <!-- Obrazy pierwszego ekranu – pobierane od razu, równolegle z JS -->
+        <link rel="preload" href="/bg_welcome.webp" as="image" fetchpriority="high" />
+
+        <!-- Font ładowany bez blokowania renderowania (tylko używane grubości, bez kursywy) -->
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
             rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+            media="print"
+            onload="this.media='all'"
         />
-        <link rel="preload" href="/bg_welcome.webp" as="image" />
+        <noscript>
+            <link
+                rel="stylesheet"
+                href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+            />
+        </noscript>
+
+        <!--
+            Statyczny pierwszy ekran (#app-shell): nagłówek + tło sekcji powitalnej, widoczne od razu,
+            zanim załaduje się React. To osobna warstwa nad aplikacją, usuwana po pierwszym renderze
+            (src/bootstrap.jsx). Karta powitalna celowo pojawia się dopiero z Reacta – z animacją.
+            Na podstronach innych niż "/" warstwa jest usuwana od razu.
+        -->
+        <style>
+            #app-shell { position: fixed; inset: 0; z-index: 2000; overflow: hidden; background: #f0f9f4; }
+            body { margin: 0; background: #f0f9f4; font-family: "Montserrat", sans-serif; color: #2f3e3f; }
+            #app-shell .shell-header {
+                height: 64px; display: flex; align-items: center; gap: 12px;
+                padding: 0 2rem; background: #f0f9f4; border-bottom: 1px solid #d9d9d9; box-sizing: border-box;
+            }
+            #app-shell .shell-header img { height: 40px; width: auto; }
+            #app-shell .shell-header > span { font-weight: 600; font-size: 16px; letter-spacing: .5px; white-space: nowrap; }
+            #app-shell .shell-hero {
+                min-height: 100vh; display: flex; align-items: center; justify-content: center;
+                padding: 4rem 1rem; box-sizing: border-box;
+                background: url(/bg_welcome.webp) center / cover;
+            }
+            #app-shell .shell-menu { display: none; margin-left: auto; gap: 40px; font-size: 14px; }
+            @media (min-width: 768px) { #app-shell .shell-hero { padding: 6rem 2rem; } }
+            @media (min-width: 1200px) {
+                #app-shell .shell-header { padding: 0 6rem; }
+                #app-shell .shell-header > span { font-size: 20px; }
+                #app-shell .shell-menu { display: flex; }
+            }
+        </style>
     </head>
     <body>
+        <div id="app-shell">
+            <header class="shell-header">
+                <img src="/ultra-puszcza-pyzdrska-logo.webp" alt="" width="57" height="40" />
+                <span>Ultra Puszcza Pyzdrska</span>
+                <nav class="shell-menu" aria-hidden="true">
+                    <span>Strona główna</span><span>Mapa</span><span>Organizator</span><span>Puszcza</span><span>Blog</span>
+                </nav>
+            </header>
+            <div class="shell-hero"></div>
+        </div>
+        <script>
+            if (location.pathname !== '/') document.getElementById('app-shell').remove();
+        </script>
         <div id="root"></div>
         <script type="module" src="/src/main.jsx"></script>
     </body>

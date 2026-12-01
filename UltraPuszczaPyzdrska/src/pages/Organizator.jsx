@@ -5,6 +5,8 @@ import 'animate.css';
 import organizerPhoto from '/photo2.jpg';
 import { FacebookOutlined, InstagramOutlined } from '@ant-design/icons';
 import { SiStrava } from 'react-icons/si';
+import { LuUser } from 'react-icons/lu';
+import IconBadge from '../components/IconBadge';
 
 const { Title, Paragraph } = Typography;
 const { useToken } = theme;
@@ -48,8 +50,9 @@ const Organizator = () => {
             <Col xs={24} md={24}>
               <Card
                 title={
-                  <Title level={2} style={{ marginBottom: 0 }}>
-                    👤 Organizator
+                  <Title level={2} style={{ marginBottom: 0, display: 'flex', alignItems: 'center', gap: 12 }}>
+                    <IconBadge icon={LuUser} size={44} />
+                    Organizator
                   </Title>
                 }
                 style={{
@@ -71,6 +74,7 @@ const Organizator = () => {
                 <img
                   src={organizerPhoto}
                   alt="Organizator Paweł"
+                  loading="lazy"
                   className="fancy-frame"
                   style={{
                     width: '100%',
@@ -89,7 +93,7 @@ const Organizator = () => {
                 Moim celem jest stworzenie wydarzenia, które nie tylko będzie sportowym wyzwaniem, ale także przestrzenią
                 do spotkania ludzi z podobną pasją.  
                 <br /><br />
-                Na co dzień działam w internecie jako <strong>Running Farmer</strong> – czyli biegający farmer 🌾🏃‍♂️.
+                Na co dzień działam w internecie jako <strong>Running Farmer</strong> – czyli biegający farmer.
                 Dzielę się codziennością, treningami i życiem w rytmie natury.
                 <br />
                 Zapraszam Cię na moje profile społecznościowe – tam znajdziesz kulisy przygotowań i więcej informacji:

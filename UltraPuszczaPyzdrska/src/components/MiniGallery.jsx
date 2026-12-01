@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { Row, Col, theme, Grid } from 'antd';
 import 'react-image-lightbox/style.css';
-import Lightbox from 'react-image-lightbox';
+// Lightbox ładowany dopiero po kliknięciu w zdjęcie
+const Lightbox = lazy(() => import('react-image-lightbox'));
 
 import img1 from '/puszcza_pyzdrska.webp';
 import img2 from '/puszcza-pyzdrska-2.webp';
@@ -78,6 +79,7 @@ const MiniGallery = () => {
       </Row>
 
       {isOpen && (
+        <Suspense fallback={null}>
         <Lightbox
           mainSrc={images[photoIndex]}
           nextSrc={images[(photoIndex + 1) % images.length]}
@@ -90,6 +92,7 @@ const MiniGallery = () => {
             setPhotoIndex((photoIndex + 1) % images.length)
           }
         />
+        </Suspense>
       )}
     </section>
   );

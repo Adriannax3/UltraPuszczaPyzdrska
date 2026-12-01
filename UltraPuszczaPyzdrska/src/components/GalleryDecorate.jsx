@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
 import './GalleryDecorate.css';
 
 import photo1 from '/photo1.jpg';
@@ -37,20 +38,20 @@ const GalleryDecorate = () => {
 
   return (
     <div className="gallery_wrapper">
-      <button onClick={handlePrev} className="nav_button left">←</button>
+      <button onClick={handlePrev} className="nav_button left" aria-label="Poprzednie zdjęcie"><LuChevronLeft /></button>
       <div className="carousel_container">
         <div className="carousel_track">
           {photos.map((item, idx) => (
             <div className={`carousel_item ${getClass(idx)}`} key={idx}>
               <div className="polaroid">
-                <img src={item.src} alt={item.caption} />
+                <img src={item.src} alt={item.caption} loading="lazy" />
                 <div className="caption">{item.caption}</div>
               </div>
             </div>
           ))}
         </div>
       </div>
-      <button onClick={handleNext} className="nav_button right">→</button>
+      <button onClick={handleNext} className="nav_button right" aria-label="Następne zdjęcie"><LuChevronRight /></button>
     </div>
   );
 };

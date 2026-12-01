@@ -1,7 +1,7 @@
 import React from 'react';
 import { Button, theme } from 'antd';
 import { useNavigate } from 'react-router-dom';
-import bg from '/topography.svg';
+import { LuArrowLeft } from 'react-icons/lu';
 
 const BackButton = () => {
   const { token } = theme.useToken();
@@ -21,6 +21,10 @@ const BackButton = () => {
         marginBottom: 20,
         boxShadow: 'none',
         outline: 'none',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 8,
       }}
       onMouseOver={(e) => {
         e.currentTarget.style.filter = 'brightness(0.9)';
@@ -29,7 +33,7 @@ const BackButton = () => {
         e.currentTarget.style.filter = 'none';
       }}
     >
-      ← Powrót
+      <LuArrowLeft aria-hidden="true" /> Powrót
     </Button>
   );
 };

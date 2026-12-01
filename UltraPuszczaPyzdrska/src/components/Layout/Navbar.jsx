@@ -16,7 +16,7 @@ import {
   ReadOutlined,
 } from '@ant-design/icons';
 import { Link } from 'react-router-dom';
-import logo from '/ultra-puszcza-pyzdrska-logo.png';
+import logo from '/ultra-puszcza-pyzdrska-logo.webp';
 
 const { Header } = Layout;
 const { useToken } = theme;
@@ -78,7 +78,7 @@ const Navbar = () => {
         }}
       >
         <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 12}}>
-          <img src={logo} alt="Logo" style={{ height: 40 }} />
+          <img src={logo} alt="Logo" width={57} height={40} style={{ height: 40, width: "auto" }} />
           <Title
             level={isWide ? 4 : 5}
             style={{

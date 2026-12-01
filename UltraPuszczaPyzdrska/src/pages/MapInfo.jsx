@@ -5,7 +5,8 @@ import 'animate.css';
 import mapJPG from '/ultra-puszcza_127.jpg';
 import mapPDF from '/Puszcza_Pyzdrska_127km.pdf';
 import PlotarouteMap from '../components/PlotarouteMap';
-import { FilePdfOutlined, PictureOutlined } from '@ant-design/icons';
+import { LuFileText, LuImage, LuMap } from 'react-icons/lu';
+import IconBadge from '../components/IconBadge';
 
 const { Title } = Typography;
 const { useToken } = theme;
@@ -37,8 +38,9 @@ const MapInfo = () => {
           className={inView ? 'animate__animated animate__jackInTheBox' : 'display_none'}
         >
           <div style={{ width: '100%', maxWidth: '1000px', margin: '0 auto', textAlign: 'center' }}>
+            <IconBadge icon={LuMap} size={56} style={{ marginBottom: '0.75rem' }} />
             <Title level={2} style={{ marginBottom: '2rem', color: token.colorTextBase }}>
-              🗺️ Trasa poprzednich edycji – dookoła Puszczy
+              Trasa poprzednich edycji – dookoła Puszczy
             </Title>
             <p style={{ fontSize: 17, marginTop: '-1rem', marginBottom: '2rem', color: token.colorTextBase }}>
               W 2027 biegniemy nową trasą – przez środek Puszczy, z Pyzdr do Stawiszyna.
@@ -51,7 +53,7 @@ const MapInfo = () => {
 
             <Space size="large" style={{ marginTop: '2rem', flexWrap: 'wrap', justifyContent: 'center' }}>
               <Button
-                icon={<PictureOutlined />}
+                icon={<LuImage />}
                 size="large"
                 href={mapJPG}
                 target="_blank"
@@ -61,7 +63,7 @@ const MapInfo = () => {
               </Button>
 
               <Button
-                icon={<FilePdfOutlined />}
+                icon={<LuFileText />}
                 size="large"
                 href={mapPDF}
                 download

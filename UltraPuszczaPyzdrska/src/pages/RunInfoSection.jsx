@@ -2,7 +2,21 @@ import React from "react";
 import { Row, Col, Typography, Button, theme, Grid, Card } from "antd";
 import { useInView } from "react-intersection-observer";
 import "animate.css";
-import { FacebookFilled, QuestionCircleFilled } from "@ant-design/icons";
+import {
+  LuCalendarDays,
+  LuMapPin,
+  LuFlag,
+  LuTrees,
+  LuUsers,
+  LuZap,
+  LuTrophy,
+  LuCamera,
+  LuArrowRight,
+  LuChevronsDown,
+  LuFacebook,
+  LuCircleHelp,
+} from "react-icons/lu";
+import IconBadge, { ICON_GREEN } from "../components/IconBadge";
 import { Link } from "react-router-dom";
 
 const { Title, Paragraph } = Typography;
@@ -18,6 +32,13 @@ const RunInfoSection = () => {
     triggerOnce: true,
     threshold: 0.2,
   });
+
+  const galleryLinkStyle = {
+    fontWeight: 600,
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 6,
+  };
 
   return (
     <section
@@ -50,8 +71,18 @@ const RunInfoSection = () => {
           >
             <Row gutter={[16, 16]} align="middle" justify="center">
               <Col xs={24} md={12} style={{ textAlign: "center" }}>
-                <Title level={4} style={{ marginBottom: "1rem" }}>
-                  📅 ZAREZERWUJ DATĘ!
+                <Title
+                  level={4}
+                  style={{
+                    marginBottom: "1rem",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 10,
+                  }}
+                >
+                  <IconBadge icon={LuCalendarDays} size={36} />
+                  ZAREZERWUJ DATĘ!
                 </Title>
                 <div
                   aria-label="31 lipca 2027"
@@ -107,9 +138,18 @@ const RunInfoSection = () => {
                       textAlign: "left",
                     }}
                   >
-                    📍 Start: <strong>Pyzdry</strong>
-                    <br />
-                    🏁 Meta: <strong>Stawiszyn</strong>
+                    <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <LuMapPin style={{ color: ICON_GREEN }} aria-hidden="true" />
+                      <span>
+                        Start: <strong>Pyzdry</strong>
+                      </span>
+                    </span>
+                    <span style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                      <LuFlag style={{ color: ICON_GREEN }} aria-hidden="true" />
+                      <span>
+                        Meta: <strong>Stawiszyn</strong>
+                      </span>
+                    </span>
                   </div>
                 </div>
               </Col>
@@ -125,7 +165,7 @@ const RunInfoSection = () => {
                 }}
               >
                 <Title level={isMobile ? 4 : 1}>
-                  🌲 III edycja – bieg <br /> przez Puszczę Pyzdrską
+                  III edycja – bieg <br /> przez Puszczę Pyzdrską
                 </Title>
 
                 <Paragraph
@@ -149,44 +189,39 @@ const RunInfoSection = () => {
                   Biegniesz ile chcesz, gdzie chcesz. 1 km, 10 km, a może ultra?{" "}
                   <br />
                   Zapisz datę, powiedz znajomym, wyczyść kalendarz. Las już
-                  czeka! 💪
+                  czeka!
                 </Paragraph>
 
                 <ul
                   style={{
                     listStyle: "none",
-                    paddingLeft: 0,
+                    padding: 0,
                     fontSize: 18,
                     marginTop: "1rem",
                     marginBottom: 0,
+                    marginLeft: "auto",
+                    marginRight: "auto",
+                    width: "fit-content",
+                    maxWidth: "100%",
+                    textAlign: "left",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "0.75rem",
                   }}
                 >
-                  <li
-                    style={{
-                      marginBottom: "0.75rem",
-                      display: "flex",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <span style={{ marginRight: "0.75rem" }}>🌳</span>
-                    <span>Poczujesz puls natury – las, wiatr, wolność.</span>
-                  </li>
-                  <li
-                    style={{
-                      marginBottom: "0.75rem",
-                      display: "flex",
-                      justifyContent: "center",
-                    }}
-                  >
-                    <span style={{ marginRight: "0.75rem" }}>🤝</span>
-                    <span>Dołączysz do biegowej paczki, która żyje pasją!</span>
-                  </li>
-                  <li style={{ display: "flex", justifyContent: "center" }}>
-                    <span style={{ marginRight: "0.75rem" }}>⚡</span>
-                    <span>
-                      Złapiesz wakacyjny flow i przekroczysz swoje granice!
-                    </span>
-                  </li>
+                  {[
+                    [LuTrees, "Poczujesz puls natury – las, wiatr, wolność."],
+                    [LuUsers, "Dołączysz do biegowej paczki, która żyje pasją!"],
+                    [LuZap, "Złapiesz wakacyjny flow i przekroczysz swoje granice!"],
+                  ].map(([icon, text]) => (
+                    <li
+                      key={text}
+                      style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}
+                    >
+                      <IconBadge icon={icon} size={36} />
+                      <span>{text}</span>
+                    </li>
+                  ))}
                 </ul>
 
                 <div
@@ -206,7 +241,7 @@ const RunInfoSection = () => {
                     <Button
                       type="primary"
                       size="large"
-                      icon={<FacebookFilled />}
+                      icon={<LuFacebook />}
                       style={{
                         backgroundColor: token.colorPrimary,
                         borderColor: token.colorPrimary,
@@ -223,7 +258,7 @@ const RunInfoSection = () => {
                     <Button
                       type="primary"
                       size="large"
-                      icon={<QuestionCircleFilled />}
+                      icon={<LuCircleHelp />}
                       style={{
                         backgroundColor: token.colorPrimary,
                         borderColor: token.colorPrimary,
@@ -255,8 +290,13 @@ const RunInfoSection = () => {
                     padding: isMobile ? "1.5rem" : "2.5rem",
                   }}
                 >
+                  <IconBadge
+                    icon={LuTrophy}
+                    size={56}
+                    style={{ marginBottom: "0.75rem" }}
+                  />
                   <Title level={4} style={{ marginBottom: "0.5rem" }}>
-                    🏁 Dwie edycje za nami!
+                    Dwie edycje za nami!
                   </Title>
 
                   <Paragraph style={{ fontSize: 18, lineHeight: 1.7 }}>
@@ -265,21 +305,30 @@ const RunInfoSection = () => {
                   </Paragraph>
 
                   <Paragraph style={{ fontSize: 18, lineHeight: 1.7 }}>
-                    📸 Zobacz relacje zdjęciowe:
+                    <span
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 8,
+                      }}
+                    >
+                      <LuCamera style={{ color: ICON_GREEN }} aria-hidden="true" />
+                      Zobacz relacje zdjęciowe:
+                    </span>
                     <br />
-                    <a href="/blog/ii-edycja-biegu" style={{ fontWeight: 600 }}>
-                      👉 Galeria z II edycji (2026)
+                    <a href="/blog/ii-edycja-biegu" style={galleryLinkStyle}>
+                      Galeria z II edycji (2026) <LuArrowRight aria-hidden="true" />
                     </a>
                     <br />
-                    <a href="/blog/i-edycja-biegu" style={{ fontWeight: 600 }}>
-                      👉 Galeria z I edycji (2025)
+                    <a href="/blog/i-edycja-biegu" style={galleryLinkStyle}>
+                      Galeria z I edycji (2025) <LuArrowRight aria-hidden="true" />
                     </a>
                   </Paragraph>
 
                   <Paragraph
                     style={{ fontSize: 18, lineHeight: 1.7, marginTop: "1rem" }}
                   >
-                    🔥 To nie koniec!
+                    To nie koniec!
                     <br />
                     <strong>31 lipca 2027 – III edycja</strong>. Nowa trasa, prosto
                     przez środek Puszczy – z Pyzdr do Stawiszyna.
@@ -292,7 +341,7 @@ const RunInfoSection = () => {
                     <Button
                       type="primary"
                       size="large"
-                      icon={<FacebookFilled />}
+                      icon={<LuFacebook />}
                       style={{
                         backgroundColor: token.colorPrimary,
                         borderColor: token.colorPrimary,
@@ -311,15 +360,15 @@ const RunInfoSection = () => {
 
           {/* Strzałka – easter egg */}
           <div
-            title="Scrolluj dalej 👀"
+            title="Scrolluj dalej"
             style={{
               marginTop: "3rem",
               textAlign: "center",
-              fontSize: 22,
+              fontSize: 28,
               opacity: 0.4,
             }}
           >
-            ↓
+            <LuChevronsDown className="scroll-hint" aria-hidden="true" />
           </div>
         </Col>
       </Row>

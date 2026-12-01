@@ -18,13 +18,13 @@ Jedni pobiegli kilka kilometrów, inni zostali na trasie dużo dłużej. Byli bi
 
 Dziękujemy wszystkim, którzy pobiegli, pomagali, kibicowali i robili zdjęcia. To Wy tworzycie ten bieg!
 
-Szczególne podziękowania dla **[Marta Visuals](https://www.facebook.com/profile.php?id=61577238173123)** za piękne zdjęcia, które uchwyciły emocje tego dnia. 📸
+Szczególne podziękowania dla **[Marta Visuals](https://www.facebook.com/profile.php?id=61577238173123)** za piękne zdjęcia, które uchwyciły emocje tego dnia.
 
 ## Co dalej?
 
 Dookoła już było – dwa razy. W **III edycji, 31 lipca 2027**, wchodzimy do środka Puszczy: start jak zawsze w Pyzdrach, trasa przez gminę Ceków-Kolonia, a meta w Stawiszynie. Zapiszcie datę!
 
-## 📸 Galeria – II Edycja Ultra Puszczy
+## Galeria – II Edycja Ultra Puszczy
 
 ![Ultra Puszcza – II edycja, zdjęcie 1](/blog_images/2-edycja-ultra-puszcza-bieg-1.webp)
 ![Ultra Puszcza – II edycja, zdjęcie 2](/blog_images/2-edycja-ultra-puszcza-bieg-2.webp)

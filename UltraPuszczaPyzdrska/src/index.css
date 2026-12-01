@@ -92,3 +92,15 @@ body {
   }
 }
 
+
+/* Delikatnie pulsująca strzałka „scrolluj dalej” */
+.scroll-hint {
+  animation: scroll-hint-bounce 2s ease-in-out infinite;
+}
+@keyframes scroll-hint-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint { animation: none; }
+}

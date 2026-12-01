@@ -15,7 +15,7 @@ Bieg Dookoła Puszczy Pyzdrskiej: więcej niż bieg, to wspólna podróż!
 Kochani Biegacze, Wolontariusze i Przyjaciele,
 Chciałbym Wam z całego serca podziękować za udział w naszym wspaniałym Biegu Dookoła Puszczy Pyzdrskiej. Pamiętam, jak wczesnym rankiem, w strugach deszczu i burzy, stanęliśmy na starcie. Mimo to Wasze uśmiechy i energia rozświetlały całą trasę. To był bieg, który pokazał, że Wasza siła i determinacja są silniejsze niż jakakolwiek pogoda.
 
-## 📸 Galeria – I Edycja Ultra Puszczy
+## Galeria – I Edycja Ultra Puszczy
 
 ![Ultra Puszcza – zdjęcie 1](/blog_images/1-edycja-ultra-puszcza-bieg-1.jpeg)
 ![Ultra Puszcza – zdjęcie 2](/blog_images/1-edycja-ultra-puszcza-bieg-2.jpeg)

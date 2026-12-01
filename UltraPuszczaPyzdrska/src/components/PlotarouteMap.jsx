@@ -17,6 +17,7 @@ const PlotarouteMap = () => {
           scrolling="no"
           allowFullScreen
           title="Mapa trasy biegu"
+          loading="lazy"
         />
       </div>
     );

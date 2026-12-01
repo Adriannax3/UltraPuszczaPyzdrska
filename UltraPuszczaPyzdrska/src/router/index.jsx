@@ -1,12 +1,14 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Build from '../pages/Build';
 import MainLayout from '../components/Layout/MainLayout';
 import Index from '../pages/Index';
-import WelcomeSection from '../pages/WelcomeSection';
-import Blog from '../pages/Blog';
-import BlogPost from '../components/BlogPost';
-import NotFound from '../pages/NotFound';
+
+// Podstrony ładowane na żądanie – nie obciążają strony głównej
+const Blog = lazy(() => import('../pages/Blog'));
+const BlogPost = lazy(() => import('../components/BlogPost'));
+const NotFound = lazy(() => import('../pages/NotFound'));
+
+const page = (el) => <Suspense fallback={null}>{el}</Suspense>;
 
 function AppRouter() {
   return (
@@ -14,9 +16,9 @@ function AppRouter() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path="/" element={<Index />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="*" element={<NotFound />} />
+          <Route path="/blog" element={page(<Blog />)} />
+          <Route path="/blog/:slug" element={page(<BlogPost />)} />
+          <Route path="*" element={page(<NotFound />)} />
         </Route>
       </Routes>
     </Router>

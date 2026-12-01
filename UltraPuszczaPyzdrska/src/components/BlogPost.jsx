@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import fm from 'front-matter';
 import ReactMarkdown from 'react-markdown';
+import { LuZoomIn } from 'react-icons/lu';
 import { Typography, Divider, Image, theme } from 'antd';
 import { Helmet } from 'react-helmet-async';
 import BackButton from './BackButton';
@@ -74,7 +75,7 @@ const BlogPost = () => {
           loading="lazy"
           style={{ borderRadius: 8, margin: '2rem 0' }}
           width="100%"
-          preview={{ mask: <div>🔍</div> }}
+          preview={{ mask: <LuZoomIn style={{ fontSize: 28 }} aria-label="Powiększ" /> }}
         />
       )}
 
@@ -100,7 +101,7 @@ const BlogPost = () => {
                     boxShadow: '0 4px 10px rgba(0,0,0,0.1)',
                   }}
                   alt={props.alt || ''}
-                  preview={{ mask: <div>🔍</div> }}
+                  preview={{ mask: <LuZoomIn style={{ fontSize: 28 }} aria-label="Powiększ" /> }}
                 />
               );
             },
