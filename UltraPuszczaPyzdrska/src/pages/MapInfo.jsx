@@ -38,8 +38,12 @@ const MapInfo = () => {
         >
           <div style={{ width: '100%', maxWidth: '1000px', margin: '0 auto', textAlign: 'center' }}>
             <Title level={2} style={{ marginBottom: '2rem', color: token.colorTextBase }}>
-              🗺️ Zobacz mapę biegu Ultra Puszcza
+              🗺️ Trasa poprzednich edycji – dookoła Puszczy
             </Title>
+            <p style={{ fontSize: 17, marginTop: '-1rem', marginBottom: '2rem', color: token.colorTextBase }}>
+              W 2027 biegniemy nową trasą – przez środek Puszczy, z Pyzdr do Stawiszyna.
+              Mapa nowej trasy pojawi się wkrótce.
+            </p>
 
             <div style={{ borderRadius: 12, overflow: 'hidden', boxShadow: '0 8px 24px rgba(0,0,0,0.1)' }}>
               <PlotarouteMap />

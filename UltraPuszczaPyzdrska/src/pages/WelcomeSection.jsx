@@ -73,8 +73,11 @@ const WelcomeSection = () => {
                   marginBottom: '2rem',
                 }}
               >
-                Ruszamy z pierwszą edycją biegu ultra przez Puszczę Pyzdrską! Takiego wydarzenia jeszcze nie było.
-                Cały bieg ma 125 km, ale możesz dołączyć kiedy chcesz i na ile chcesz.
+                Otwarty bieg ultra przez lasy, wydmy i polany Puszczy Pyzdrskiej – bez opłat, zapisów i limitu czasu.
+                <br />
+                <strong>III edycja: 31 lipca 2027</strong>, z Pyzdr do Stawiszyna, nową trasą przez sam środek Puszczy.
+                <br />
+                Dołącz w dowolnym miejscu i przebiegnij tyle, ile chcesz – 1 km czy całą trasę.
               </Paragraph>
             </Typography>
             <div style={{ textAlign: isMobile ? 'center' : 'center' }}>

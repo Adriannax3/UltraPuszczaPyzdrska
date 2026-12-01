@@ -104,6 +104,18 @@ const BlogPost = () => {
                 />
               );
             },
+            a: ({ node, href, children, ...props }) => {
+              const external = /^https?:\/\//.test(href || '');
+              return (
+                <a
+                  href={href}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  {...props}
+                >
+                  {children}
+                </a>
+              );
+            },
             ul: ({ children }) => (
               <ul style={{ paddingLeft: '1.5rem', marginBottom: '1.5rem', lineHeight: 1.7 }}>{children}</ul>
             ),
